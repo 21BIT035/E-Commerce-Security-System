@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    Aegis · Admin enrolment</title
+  ><style>
+    body {
+      font: 16px system-ui;
+      background: #0b1020;
+      color: white;
+      margin: 5%;
+    }
+    section {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    article {
+      flex: 1;
+      min-width: 240px;
+    }
+    div {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background-size: cover;
+      background-position: center;
+      aspect-ratio: 1;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    span {
+      background: #0003;
+      display: grid;
+      place-items: center;
+      border: 1px solid #fff7;
+      text-shadow: 0 1px 4px black;
+    }
+  </style>
+  <h1>Choose a private sequence</h1>
+  <p>
+    Use the scene number and three to five different cell numbers in the admin prompt. The sign-in screen
+    may mirror the scene. Follow your landmarks.
+  </p>
+  <section></section>
+  <script>
+    ;['1500530855697-b586d89ba3ee', '1470071459604-3b5ec3a7fe05', '1470770841072-f978cf4d019e'].forEach(
+      (id, i) => {
+        const a = document.createElement('article')
+        a.innerHTML =
+          '<h2>Scene ' +
+          (i + 1) +
+          '</h2><div style="background-image:url(../frontend/public/media/' +
+          id +
+          '.jpg)">' +
+          Array.from({ length: 25 }, (_, n) => '<span>' + (n + 1) + '</span>').join('') +
+          '</div>'
+        document.querySelector('section').append(a)
+      },
+    )
+  </script>
+</html>

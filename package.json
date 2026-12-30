@@ -1,0 +1,25 @@
+{
+  "name": "aegis-commerce",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "blockchain"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "chain": "node blockchain/scripts/network.js",
+    "deploy": "node blockchain/scripts/deploy.js",
+    "seed": "node backend/scripts/seed.js",
+    "admin": "node backend/scripts/admin.js",
+    "dev": "concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "test": "node --test --test-concurrency=1 backend/test/*.test.js blockchain/test/*.test.js",
+    "smoke": "node scripts/browser.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright-core": "^1.55.0",
+    "prettier": "^3.6.2"
+  }
+}

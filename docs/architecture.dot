@@ -1,0 +1,20 @@
+digraph Aegis {
+ graph [bgcolor="#f8fafc" pad=0.35 nodesep=0.38 ranksep=0.55 fontname="DejaVu Sans" fontcolor="#171b35" labelloc=t label="AEGIS     /     Application architecture\n" fontsize=21]
+ node [shape=box style="rounded,filled" margin="0.3,0.18" penwidth=1 color="#d1d8ee" fillcolor="white" fontcolor="#171b35" fontname="DejaVu Sans" fontsize=12]
+ edge [color="#6570cc" arrowsize=.7 fontname="DejaVu Sans" fontsize=10 fontcolor="#475569"]
+ app [label="Browser   ·   React + Vite\nShop    /    Pixel canvas    /    Admin" fillcolor="#171b35" fontcolor="white"]
+ api [label="Express REST API\nOrigin checks    ·    Rate limits    ·    JWT + role checks" fillcolor="#5757d6" fontcolor="white"]
+ auth [label="Identity\nArgon2id + keyed verifier"]
+ shop [label="Orders & profiles\nAES-256-GCM"]
+ audit [label="Audit service\nSHA-256 + ethers.js"]
+ db [label="MongoDB   ·   Mongoose\nAccounts, sessions, carts, products,\nencrypted orders and pending receipts" fillcolor="#e4e9ff"]
+ chain [label="Ganache   ·   SecurityAudit.sol\nWriter-only hashes + event history" fillcolor="#d4f6fb"]
+ app -> api [label="  JSON + HttpOnly cookie" dir=both]
+ api -> auth
+ api -> shop
+ api -> audit
+ auth -> db
+ shop -> db
+ audit -> db [dir=both label="  receipts"]
+ audit -> chain [dir=both label="  submit / verify"]
+}
